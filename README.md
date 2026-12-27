@@ -33,7 +33,7 @@ Reach maps a tracked fingertip on your keyboard to the screen. A marked fingerna
 3. Choose **Import setup** if you have an existing Reach configuration. Otherwise, start the camera and choose **Calibrate reach**.
 4. Enable mouse mode with **F3** when calibration is ready.
 
-The camera starts off. Reach stores settings and its error log under %LOCALAPPDATA%\ReachMouse.
+The camera starts off. Reach stores settings and its error log under %LOCALAPPDATA%\ReachMouse. The current installer is unsigned, so Windows SmartScreen may show a warning. The release includes a SHA-256 checksum for download verification.
 
 ## Default controls
 
@@ -57,11 +57,12 @@ Builds target Windows x64 with Python 3.12.
 ~~~powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\download_model.ps1
 .\.venv\Scripts\python.exe -m unittest test_desktop test_mouse test_scroll_motion
 .\build.ps1 -AppOnly
 ~~~
 
-The app-only build is written to dist\Reach. To build the installer too, install NSIS 3 or pass the path to makensis.exe with -Compiler. The bundled hand-landmarker model is hand_landmarker.task. Build and installer details are in [WINDOWS.md](WINDOWS.md).
+The model is downloaded from Google's MediaPipe model storage and is kept out of Git history. The app-only build is written to dist\Reach. To build the installer too, install NSIS 3 or pass the path to makensis.exe with -Compiler. Build details are in [WINDOWS.md](WINDOWS.md).
 
 ## Privacy and licensing
 
@@ -70,4 +71,3 @@ Camera frames are processed on the device and are not uploaded by Reach. The ins
 This repository is public for inspection. A license for reusing Reach source code has not been selected.
 
 The hand-landmarker model is a MediaPipe asset. See the [MediaPipe Hand Landmarker documentation](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker) and [MediaPipe license](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE).
-

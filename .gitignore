@@ -1,0 +1,19 @@
+.venv/
+.build-cache/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.log
+hand_landmarker.task
+
+# Per-user camera and calibration data
+config.json
+calibration.json
+reach*.json
+smart_lift.json
+together.json
+
+# Local captures and exports
+promo_*/
+assets/demo-source/
